@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Skill Certificate</title>
+<style>
+:root{--navy:#101828;--gold:#c9a227;--ivory:#faf7f0;--muted:#667085;--line:#e7e0cf;--green:#067647;--red:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:var(--ivory);color:var(--navy)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:16px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;margin:14px 0 6px;font-weight:bold}
+input{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;font-size:16px;font-family:inherit}
+.btn{padding:11px 18px;border:none;border-radius:10px;background:var(--navy);color:#fff;font-family:inherit;font-size:15px;cursor:pointer;margin-top:14px}
+.btn.gold{background:var(--gold);color:#231a02;font-weight:bold}
+.btn.small{padding:7px 12px;font-size:13px;margin:0 4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:#f2f4f7}
+.pill.pass{background:#ecfdf3;color:var(--green)} .pill.fail{background:#fef3f2;color:var(--red)} .pill.claim{background:#fffaeb;color:#b54708}
+.hidden{display:none}.note{color:var(--muted);font-size:13px;margin-top:10px}
+#cert{display:none}
+@media print{body>*{display:none}#cert{display:block!important}}
+.cert{width:1000px;height:700px;margin:0 auto;background:#0d1220;color:#f5edd6;border:6px solid var(--gold);padding:50px;text-align:center;position:relative}
+.cert .in{border:1px solid #8a6d14;height:100%;padding:36px}
+.cert h2{letter-spacing:4px;font-size:20px;color:var(--gold);text-transform:uppercase}
+.cert h3{font-size:44px;margin:18px 0 6px}
+.cert .name{font-size:52px;color:#fff;margin:22px 0 8px;border-bottom:2px solid var(--gold);display:inline-block;padding:0 40px 8px}
+.cert p{font-size:19px;line-height:1.6}
+.cert .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;font-size:16px;text-align:left}
+.cert img.qr{width:110px;height:110px;background:#fff;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<h1>🎓 Skill Certificate — Admin</h1>
+<section id="login" class="card">
+  <label>Email</label><input id="email" value="sqaagency@gmail.com">
+  <label>Password</label><input id="pass" type="password">
+  <button class="btn gold" id="btn-login">Login</button>
+  <p class="note" id="login-msg"></p>
+</section>
+<section id="panel" class="hidden">
+  <div class="card"><b id="stats"></b> <button class="btn small" id="btn-refresh" style="float:right">Refresh</button></div>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>Date</th><th>Naam / WhatsApp</th><th>Skill</th><th>Score</th><th>Status</th><th>Screenshot</th><th>Action</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+</div>
+<div id="cert"></div>
+<script>
+const U='https://vrguzimexivngemtffxe.supabase.co', K='sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0';
+let token=null, attempts=[], issued=[];
+const $=id=>document.getElementById(id);
+async function api(path,method,body,auth){
+  const r=await fetch(U+path,{method,headers:{apikey:K,Authorization:'Bearer '+(auth||K),'Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined});
+  const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(e){}
+  return{ok:r.ok,data:d};
+}
+$('btn-login').onclick=async()=>{
+  const r=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pass').value});
+  if(!r.ok||!r.data.access_token){$('login-msg').textContent='Login fail — password check karein.';return}
+  token=r.data.access_token;$('login').classList.add('hidden');$('panel').classList.remove('hidden');load();
+};
+async function load(){
+  const a=await api('/rest/v1/cert_attempts?select=*&order=created_at.desc','GET',null,token);
+  const c=await api('/rest/v1/cert_issued?select=*','GET',null,token);
+  attempts=a.data||[];issued=c.data||[];
+  $('stats').textContent=`Total attempts: ${attempts.length} • Pass: ${attempts.filter(x=>x.passed).length} • Claims: ${attempts.filter(x=>x.status==='claim_submitted').length} • Certificates issued: ${issued.length}`;
+  $('rows').innerHTML=attempts.map(x=>{
+    const cert=issued.find(i=>i.attempt_id===x.id);
+    const pill=x.status==='claim_submitted'?'<span class="pill claim">Claim</span>':x.passed?'<span class="pill pass">Pass</span>':'<span class="pill fail">Fail</span>';
+    return `<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
+    <td><b>${x.name}</b><br>${x.phone}</td><td>${x.skill}</td><td>${x.score}%</td><td>${pill}${cert?'<br>'+cert.cert_id:''}</td>
+    <td>${x.payment_screenshot?`<a href="${x.payment_screenshot}" target="_blank">Dekhein</a>`:'—'}</td>
+    <td>${cert?`<button class="btn small gold" onclick="showCert('${cert.cert_id}')">Certificate</button>`
+      :x.passed?`<button class="btn small gold" onclick="approve(${x.id})">Payment Approve + Certificate</button>`:''}</td></tr>`;
+  }).join('')||'<tr><td colspan="7">Abhi koi attempt nahi.</td></tr>';
+}
+$('btn-refresh').onclick=load;
+async function approve(attemptId){
+  if(!confirm('Payment confirm hai? Certificate issue kar dein?'))return;
+  const x=attempts.find(a=>a.id===attemptId);
+  const year=new Date().getFullYear();
+  const seq=String(issued.length+1).padStart(4,'0');
+  const certId=`ISA-${year}-${seq}`;
+  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:x.id,name:x.name,phone:x.phone,skill:x.skill,score:x.score},token);
+  if(!r.ok){alert('Error: '+JSON.stringify(r.data));return}
+  await api('/rest/v1/cert_attempts?id=eq.'+x.id,'PATCH',{status:'issued'},token);
+  await load(); showCert(certId);
+}
+function showCert(certId){
+  const c=issued.find(i=>i.cert_id===certId); if(!c)return;
+  const url=location.href.replace(/admin\.html.*$/,'')+'?verify='+certId;
+  const date=new Date(c.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('cert').innerHTML=`<div class="cert"><div class="in">
+    <h2>Inshiaq Skills Academy</h2>
+    <h3>Skill Assessment Certificate</h3>
+    <p>Ye certificate tasdeeq karta hai ke</p>
+    <div class="name">${c.name}</div>
+    <p>ne <b>${c.skill}</b> ka skill assessment test pass kiya<br>Score: <b>${c.score}%</b></p>
+    <div class="row"><div>Date: ${date}<br>Certificate ID: ${c.cert_id}<br><small>Ye skill assessment certificate hai, degree/diploma nahi.</small></div>
+    <div style="text-align:center"><img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}"><br><small>Scan to verify</small></div></div>
+  </div></div>
+  <div style="text-align:center;margin:16px"><button class="btn gold" onclick="window.print()">Print / PDF Save</button>
+  <button class="btn" onclick="document.getElementById('cert').style.display='none'">Band Karein</button></div>`;
+  $('cert').style.display='block'; $('cert').scrollIntoView();
+}
+</script>
+</body>
+</html>
