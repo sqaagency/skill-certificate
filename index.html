@@ -1,263 +1,293 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inshiaq Skills Academy — Skill Assessment Certificate</title>
-<meta name="description" content="Skill hai, certificate nahi? Free online test dein, pass hon to QR-verified Skill Assessment Certificate lein.">
+<title>Inshiaq Skills Academy — Certificate</title>
 <style>
-:root{--navy:#101828;--gold:#c9a227;--gold2:#e6c65c;--ivory:#faf7f0;--card:#fff;--muted:#667085;--line:#e7e0cf;--green:#067647;--red:#b42318}
+:root{--navy:#101828;--gold:#c9a227;--gold2:#e6c65c;--ivory:#faf7f0;--muted:#667085;--line:#e7e0cf;--green:#067647;--red:#b42318}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--ivory);color:var(--navy);min-height:100vh}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
-header{text-align:center;padding:28px 0 8px}
-.badge{display:inline-block;border:1px solid var(--gold);color:#8a6d14;border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:#fff}
-h1{font-size:34px;line-height:1.15;margin:14px 0 8px}
-h1 .g{color:var(--gold)}
-.sub{color:var(--muted);font-size:16px;line-height:1.5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 6px 24px rgba(16,24,40,.06)}
-.steps{display:flex;gap:8px;margin-top:18px}
-.step{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:13px}
-.step b{display:block;font-size:20px;color:var(--gold);margin-bottom:4px}
-label{display:block;font-size:14px;margin:16px 0 6px;font-weight:bold}
+body{font-family:Georgia,serif;background:var(--ivory);color:var(--navy);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;padding:20px 0 4px}
+.badge{display:inline-block;border:1px solid var(--gold);color:#8a6d14;border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:#fff}
+h1{font-size:30px;margin:12px 0 4px}h1 .g{color:var(--gold)}
+.sub{color:var(--muted);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 6px 24px rgba(16,24,40,.06)}
+label{display:block;font-size:14px;margin:14px 0 6px;font-weight:bold}
 input,select{width:100%;padding:13px 14px;border:1px solid #d0d5dd;border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
-.btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:var(--navy);color:#fff;font-size:17px;font-family:inherit;cursor:pointer;margin-top:20px}
-.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231a02;font-weight:bold}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231a02;font-weight:bold;font-size:17px;font-family:inherit;cursor:pointer;margin-top:18px}
+.btn.plain{background:var(--navy);color:#fff}
 .btn:disabled{opacity:.5}
-.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5;text-align:center}
-.free{display:inline-block;background:#ecfdf3;color:var(--green);border-radius:999px;padding:3px 12px;font-weight:bold;font-size:14px}
-.q{margin-top:22px}
-.q p{font-size:17px;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-size:15px;font-family:inherit;cursor:pointer}
-.opt.sel{border-color:var(--gold);background:#fdf6e0;font-weight:bold}
-.bar{height:8px;background:#eaecf0;border-radius:99px;overflow:hidden;margin-top:14px}
-.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
-.timer{font-size:22px;font-weight:bold;text-align:center;margin-top:8px}
+.note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.center{text-align:center}.hidden{display:none}
+.timer{font-size:30px;font-weight:bold;text-align:center}
 .timer.low{color:var(--red)}
-.big{font-size:44px;text-align:center}
-.center{text-align:center}
+.bar{height:8px;background:#eaecf0;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qtext{font-size:19px;line-height:1.45;margin:14px 0}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-size:16px;font-family:inherit;cursor:pointer}
+.opt.sel{border-color:var(--gold);background:#fdf6e0;font-weight:bold}
 .score{font-size:56px;font-weight:bold;color:var(--gold);text-align:center}
-.hidden{display:none}
+.big{font-size:42px;text-align:center}
+.paybox{border:1px dashed var(--gold);border-radius:14px;padding:16px;margin-top:14px;text-align:center;background:#fdfaf2}
+.iban{font-size:17px;font-weight:bold;letter-spacing:.5px;word-break:break-all;margin:6px 0}
+.copybtn{padding:9px 22px;border:none;border-radius:99px;background:var(--navy);color:#fff;font-family:inherit;font-size:14px;cursor:pointer;margin-top:8px}
 .verify-ok{color:var(--green);font-weight:bold;font-size:22px;text-align:center}
 .verify-no{color:var(--red);font-weight:bold;font-size:22px;text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
-td{padding:9px 6px;border-bottom:1px solid var(--line)}
-td:first-child{color:var(--muted);width:40%}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;line-height:1.6}
-@media(max-width:480px){h1{font-size:27px}.steps{flex-direction:column}}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}td:first-child{color:var(--muted);width:40%}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <span class="badge">Inshiaq Skills Academy</span>
-  <h1>Skill hai, <span class="g">Certificate</span> nahi?</h1>
-  <p class="sub">Pehle <b>bilkul FREE test</b> dein. Pass hon to hi certificate ki fee dein — fail hon to ek paisa nahi. Aap ka paisa kabhi nahi doobega.</p>
+<span class="badge">Inshiaq Skills Academy</span>
+<h1>Skill <span class="g">Certificate</span></h1>
+<p class="sub">Free test · 25 questions · 30 seconds each · Pass 70%</p>
 </header>
 
-<div class="steps">
-  <div class="step"><b>1</b>Naam + Skill enter karein</div>
-  <div class="step"><b>2</b>10 minute ka FREE test</div>
-  <div class="step"><b>3</b>Pass = fee dein, QR certificate lein</div>
-</div>
-
-<!-- START -->
 <section id="view-start" class="card">
-  <p class="center"><span class="free">TEST BILKUL FREE HAI</span></p>
-  <label>Aap ka poora naam (certificate par yahi likha jayega)</label>
-  <input id="f-name" placeholder="Maslan: Muhammad Ahmed" autocomplete="name">
-  <label>WhatsApp number</label>
-  <input id="f-phone" placeholder="03XX-XXXXXXX" inputmode="tel" autocomplete="tel">
-  <label>Apni skill select karein</label>
-  <select id="f-skill">
-    <option value="">— Skill chunein —</option>
-    <option>Graphic Design</option>
-    <option>Video Editing</option>
-    <option>Social Media Marketing</option>
-  </select>
-  <button class="btn gold" id="btn-start">FREE Test Start Karein →</button>
-  <p class="note">10 sawal • 10 minute • Pass mark 60%<br>Certificate fee sirf pass hone ke baad: <b>Rs <span id="fee1">999</span></b></p>
-  <p class="note"><a href="#" id="link-verify">Certificate verify karein</a></p>
+<label>Full name</label>
+<input id="f-name" placeholder="Muhammad Ahmed" autocomplete="name">
+<label>WhatsApp number</label>
+<input id="f-phone" placeholder="03XX-XXXXXXX" inputmode="tel" autocomplete="tel">
+<label>Skill</label>
+<select id="f-skill">
+<option value="">Select skill</option>
+<option>Graphic Design</option>
+<option>Video Editing</option>
+<option>Social Media Marketing</option>
+</select>
+<button class="btn" id="btn-start">Start Free Test</button>
+<p class="note">Certificate fee after passing: <b>Rs 999</b></p>
+<p class="note"><a href="#" id="link-verify">Verify certificate</a></p>
 </section>
 
-<!-- TEST -->
 <section id="view-test" class="card hidden">
-  <div class="timer" id="timer">10:00</div>
-  <div class="bar"><i id="bar" style="width:0%"></i></div>
-  <p class="note" id="qcount"></p>
-  <div id="questions"></div>
-  <button class="btn gold" id="btn-submit">Test Submit Karein</button>
+<div class="timer" id="timer">30</div>
+<div class="bar"><i id="bar" style="width:0%"></i></div>
+<p class="note" id="qcount"></p>
+<p class="qtext" id="qtext"></p>
+<div id="options"></div>
+<button class="btn" id="btn-next">Next</button>
 </section>
 
-<!-- FAIL -->
 <section id="view-fail" class="card hidden">
-  <div class="big">💪</div>
-  <h2 class="center">Is dafa pass nahi hue — koi baat nahi!</h2>
-  <div class="score" id="fail-score"></div>
-  <p class="center sub">Aap ne koi payment nahi ki, is liye paisa doobne ka sawal hi nahi.<br><b>7 din baad bilkul FREE dobara test dein.</b> Thodi practice karein aur phir try karein.</p>
-  <button class="btn" onclick="location.reload()">Theek Hai</button>
+<div class="big">💪</div>
+<h2 class="center">Not passed</h2>
+<div class="score" id="fail-score"></div>
+<p class="center sub">No payment taken. Try again free after 7 days.</p>
+<button class="btn plain" onclick="location.reload()">OK</button>
 </section>
 
-<!-- PASS / PAYMENT -->
 <section id="view-pass" class="card hidden">
-  <div class="big">🎉</div>
-  <h2 class="center">Mubarak ho! Aap PASS hain</h2>
-  <div class="score" id="pass-score"></div>
-  <p class="center sub">Ab certificate lene ke liye fee <b>Rs <span id="fee2">999</span></b> pay karein.<br>
-  <b>Payment number jald add hoga — payment ke liye WhatsApp par rabta karein.</b></p>
-  <label>Payment screenshot (optional, agar pay kar diya hai)</label>
-  <input type="file" id="f-shot" accept="image/*">
-  <button class="btn gold" id="btn-claim">Certificate Claim Submit Karein</button>
-  <p class="note">Payment confirm hote hi aap ka QR-verified certificate ban jayega aur WhatsApp par bhej diya jayega.</p>
+<div class="big">🎉</div>
+<h2 class="center">Passed</h2>
+<div class="score" id="pass-score"></div>
+<p class="center sub">Pay <b>Rs 999</b> for your certificate:</p>
+<div class="paybox">
+<div>EasyPaisa IBAN</div>
+<div class="iban" id="iban">PK87TMFB0000000060538896</div>
+<div>AQIB ASIF</div>
+<button class="copybtn" id="btn-copy">Copy IBAN</button>
+</div>
+<label>Payment screenshot</label>
+<input type="file" id="f-shot" accept="image/*">
+<button class="btn" id="btn-claim">Submit Claim</button>
+<p class="note">Certificate will be sent on WhatsApp after payment approval.</p>
 </section>
 
-<!-- DONE -->
 <section id="view-done" class="card hidden">
-  <div class="big">✅</div>
-  <h2 class="center">Claim mil gaya!</h2>
-  <p class="center sub">Payment confirm hote hi certificate WhatsApp par bhej diya jayega.<br>Shukriya!</p>
+<div class="big">✅</div>
+<h2 class="center">Claim received</h2>
+<p class="center sub">Certificate will be sent on WhatsApp after payment approval.</p>
 </section>
 
-<!-- VERIFY -->
 <section id="view-verify" class="card hidden">
-  <h2 class="center">Certificate Verification</h2>
-  <label>Certificate ID likhein</label>
-  <input id="v-id" placeholder="ISA-2026-0001">
-  <button class="btn gold" id="btn-verify">Verify Karein</button>
-  <div id="v-result" style="margin-top:18px"></div>
-  <p class="note"><a href="#" onclick="location.href=location.pathname;return false">← Wapas</a></p>
+<h2 class="center">Verify Certificate</h2>
+<label>Certificate ID</label>
+<input id="v-id" placeholder="ISA-2026-0001">
+<button class="btn" id="btn-verify">Verify</button>
+<div id="v-result" style="margin-top:16px"></div>
+<p class="note"><a href="#" onclick="location.href=location.pathname;return false">Back</a></p>
 </section>
 
-<footer>
-  Inshiaq Skills Academy • Skill Assessment Certificate<br>
-  Ye skill assessment ka certificate hai, degree/diploma nahi.
-</footer>
+<footer>Inshiaq Skills Academy · Skill Assessment Certificate</footer>
 </div>
 
 <script>
-const CONFIG = {
-  fee: 999,               // <-- fee yahan se change karein
-  passMark: 60,
-  supabaseUrl: 'https://vrguzimexivngemtffxe.supabase.co',
-  supabaseKey: 'sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0'
-};
-const QUESTIONS = {
+const CONFIG={fee:999,passMark:70,perQuestion:30,
+supabaseUrl:'https://vrguzimexivngemtffxe.supabase.co',
+supabaseKey:'sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0'};
+const QUESTIONS={
 "Graphic Design":[
-["Print design ke liye best color mode?",["RGB","CMYK","Grayscale","Indexed"],1],
-["Logo ke liye best file format (transparent)?",["JPG","PNG","GIF","BMP"],1],
-["Typography mein 'kerning' ka matlab?",["Line spacing","Do haroof ke darmiyan fasla","Font size","Bold karna"],1],
-["Social media post ke liye aam size (square)?",["1080x1080","800x600","1920x1080","500x500"],0],
-["Vector design ka faida?",["Chota size","Bina quality khoye bara ho sakta hai","Rang zyada","Print nahi hota"],1],
-["Contrast ka maqsad?",["Design bhari karna","Text parhna asaan karna","Rang kam karna","File choti karna"],1],
-["Brand identity mein sab se pehle kya banta hai?",["Poster","Logo","Banner","Visiting card"],1],
-["Photoshop mein layer mask kis liye?",["Rang bharna","Hissa chupana/dikhana bina delete kiye","Text likhna","Crop karna"],1],
-["White space (khali jagah) design mein kyun?",["Jagah zaya","Design saaf aur premium lagta hai","Print sasta","Koi wajah nahi"],1],
-["Client ko final logo kis format mein dein?",["Sirf JPG","PNG + PDF/AI source","Screenshot","Word file"],1]],
+["Best color mode for print?",["RGB","CMYK","Grayscale","Indexed"],1],
+["Best format for a transparent logo?",["JPG","PNG","GIF","BMP"],1],
+["What is kerning?",["Line spacing","Space between two letters","Font size","Bold text"],1],
+["Standard square social media post size?",["1080x1080","800x600","1920x1080","500x500"],0],
+["Main benefit of vector design?",["Small file","Scales without losing quality","More colors","Cannot print"],1],
+["Purpose of contrast?",["Make design heavy","Make text easy to read","Reduce colors","Shrink file"],1],
+["First item in brand identity?",["Poster","Logo","Banner","Business card"],1],
+["Layer mask is used to?",["Fill color","Hide/show parts without deleting","Write text","Crop"],1],
+["Why use white space?",["Waste space","Design looks clean and premium","Cheaper print","No reason"],1],
+["Final logo delivery format?",["JPG only","PNG + PDF/AI source","Screenshot","Word file"],1],
+["What is visual hierarchy?",["Random order","Most important item stands out first","All text same size","Only colors"],1],
+["Print resolution should be?",["72 DPI","150 DPI","300 DPI","30 DPI"],2],
+["Bleed in print means?",["Extra margin cut off after printing","Blur effect","Color change","Fold line"],0],
+["Complementary colors are?",["Same color","Opposite on color wheel","Only black/white","Pastel only"],1],
+["Serif font has?",["No strokes","Small strokes at letter ends","Only bold","Handwriting style"],1],
+["Alignment helps design to look?",["Messy","Organized and clean","Colorful","Bigger"],1],
+["A mockup is used to?",["Delete design","Preview design in real use","Print faster","Reduce size"],1],
+["Adobe Illustrator file extension?",[".psd",".ai",".docx",".mp4"],1],
+["Opacity controls?",["Size","Transparency","Rotation","Font"],1],
+["Grid system helps with?",["Layout consistency","Sound","Video speed","File naming"],0],
+["Icons in one design should be?",["All different styles","Consistent style and size","Very large","Hidden"],1],
+["Web image resolution is usually?",["300 DPI","72 DPI","600 DPI","10 DPI"],1],
+["Using a stock photo legally needs?",["Nothing","Proper license","Only credit in mind","Crop it"],1],
+["Gradient means?",["Solid color","Smooth blend of colors","Outline","Shadow only"],1],
+["Logo must work best in?",["Only color","Black and white too","Only large size","Only photo"],1]],
 "Video Editing":[
-["Reel/Shorts ka aspect ratio?",["16:9","9:16","1:1","4:3"],1],
-["Cut on action ka matlab?",["Music par cut","Harkat ke darmiyan cut","Rang badalna","Speed barhana"],1],
-["B-roll kya hota hai?",["Main video","Supporting footage","Audio","Subtitle"],1],
-["Export ke liye aam format?",["MP4 (H.264)","AVI","MOV raw","GIF"],0],
-["Audio level aam tor par kitna rakhein?",["0 dB se upar","-6 se -12 dB","-40 dB","Farq nahi"],1],
-["Keyframe kis liye?",["Rang","Animation/movement set karna","Cut","Volume"],1],
-["Captions kyun zaroori?",["Style","Bina awaz dekhne walon ke liye","File bari","Lazmi nahi"],1],
-["Hook video ke kis hisse mein?",["Aakhir","Pehle 3 second","Darmiyan","Kahin bhi"],1],
-["Color grading ka maqsad?",["Video lamba","Mood/look behtar","Awaz saaf","Size kam"],1],
-["Thumbnail par text kitna?",["Poora paragraph","3-5 alfaz, bare","Bilkul nahi","Chota sa"],1]],
+["Reel/Shorts aspect ratio?",["16:9","9:16","1:1","4:3"],1],
+["Cut on action means?",["Cut on music","Cut during movement","Change color","Speed up"],1],
+["B-roll is?",["Main video","Supporting footage","Audio","Subtitles"],1],
+["Common export format?",["MP4 (H.264)","AVI","Raw MOV","GIF"],0],
+["Safe audio level?",["Above 0 dB","-6 to -12 dB","-40 dB","Does not matter"],1],
+["Keyframes are for?",["Color","Animation/movement","Cutting","Volume only"],1],
+["Why add captions?",["Style","For viewers watching without sound","Bigger file","Not needed"],1],
+["Hook should be in?",["End","First 3 seconds","Middle","Anywhere"],1],
+["Color grading improves?",["Length","Mood and look","Audio","File size"],1],
+["Thumbnail text should be?",["Full paragraph","3-5 big words","None","Very small"],1],
+["24 fps means?",["24 frames per second","24 minutes","24 cuts","24 colors"],0],
+["Jump cut removes?",["Audio","Dead time in a clip","Color","Captions"],1],
+["Waveform shows?",["Video size","Audio levels","Colors","Subtitles"],1],
+["Proxy files help with?",["Faster editing of heavy footage","Better audio","More views","Printing"],0],
+["LUT is used for?",["Color look","Cutting","Captions","Export name"],0],
+["Audio ducking means?",["Music lowers under voice","Delete music","Raise noise","Echo"],0],
+["Higher export bitrate gives?",["Better quality, bigger file","Worse quality","No change","Smaller file"],0],
+["Green screen removal is called?",["Chroma key","Masking text","Grading","Cropping"],0],
+["Stabilization fixes?",["Shaky footage","Dark audio","Wrong captions","File name"],0],
+["Using copyrighted music can cause?",["More reach","Copyright claim/strike","Better quality","Nothing"],1],
+["Safe area keeps text away from?",["Center","Edges and platform buttons","Audio","Timeline"],1],
+["Speed ramp is?",["Gradual speed change","Fast export","Loud audio","Quick cut"],0],
+["Timeline markers help to?",["Mark important points","Change color","Delete clips","Add music"],0],
+["Transition should be?",["On every cut","Used where it fits the story","Always spinning","Very long"],1],
+["Before export, always check?",["Only thumbnail","Audio, captions and spelling","File name only","Nothing"],1]],
 "Social Media Marketing":[
-["Reach ka matlab?",["Likes","Kitne logon tak post gayi","Comments","Shares"],1],
-["Engagement mein kya shamil hai?",["Sirf views","Like, comment, share, save","Followers","Ads"],1],
-["Best posting time kaise pata chale?",["Andaza","Page insights/analytics","Dost se poochna","Raat 3 baje"],1],
-["Hashtag ka kaam?",["Sajawat","Naye logon tak pohanchna","Rang","Lazmi 30 lagana"],1],
-["CTA ka matlab?",["Call To Action","Click The Ad","Copy Text Area","Channel Type A"],0],
-["Organic aur paid mein farq?",["Koi nahi","Paid mein paisay de kar reach","Organic mehnga","Paid free"],1],
-["Content calendar kyun?",["Waqt zaya","Pehle se plan, regular posting","Sirf baray brands","Lazmi nahi"],1],
-["Ad ka CTR kya batata hai?",["Cost","Kitne % ne click kiya","Views","Likes"],1],
-["Page ki bio mein sab se zaroori?",["Shayari","Kya service hai + rabta","Emojis","Khali chorna"],1],
-["Client report mein kya dikhayein?",["Sirf likes","Reach, engagement, leads/sales","Apni photo","Kuch nahi"],1]]
+["Reach means?",["Likes","How many people saw the post","Comments","Shares"],1],
+["Engagement includes?",["Views only","Like, comment, share, save","Followers","Ads"],1],
+["Best posting time is found from?",["Guess","Page insights/analytics","Ask a friend","3 AM"],1],
+["Hashtags help to?",["Decorate","Reach new people","Add color","Must use 30"],1],
+["CTA means?",["Call To Action","Click The Ad","Copy Text Area","Channel Type A"],0],
+["Paid vs organic?",["No difference","Paid reach costs money","Organic is costly","Paid is free"],1],
+["Content calendar helps to?",["Waste time","Plan and post regularly","Only big brands","Not needed"],1],
+["CTR shows?",["Cost","Percentage who clicked","Views","Likes"],1],
+["Page bio must show?",["Poetry","Service + contact","Emojis only","Empty"],1],
+["Client report should show?",["Likes only","Reach, engagement, leads/sales","Your photo","Nothing"],1],
+["Retargeting shows ads to?",["Random people","People who already visited/interacted","Only followers","Competitors"],1],
+["Lookalike audience is based on?",["Guess","Similar to existing customers","Same city only","Age only"],1],
+["A/B testing compares?",["Two versions to find better","Two pages","Prices only","Nothing"],0],
+["Conversion means?",["View","Desired action like order/signup","Like","Share"],1],
+["Lead magnet is?",["Free value to collect leads","Magnet product","Ad type","Hashtag"],0],
+["UGC means?",["User Generated Content","United Group Chat","Upload Guide Code","User Growth Chart"],0],
+["Meta Pixel tracks?",["Website actions for ads","Likes","Followers","Comments"],0],
+["Saves and shares help a post to?",["Get more reach","Get deleted","Lose quality","Nothing"],0],
+["Niche means?",["Everyone","Specific target audience/topic","Ad budget","Page name"],1],
+["Brand voice should be?",["Different every post","Consistent tone","Only funny","Silent"],1],
+["Ad daily budget controls?",["Total followers","Spend per day","Post size","Reach guarantee"],1],
+["Sales funnel stages start with?",["Purchase","Awareness","Loyalty","Refund"],1],
+["Email list is valuable because?",["You own the audience contact","It is free ads forever","No work","Guaranteed sales"],0],
+["Story replies help to?",["Start conversations and trust","Reduce reach","Delete story","Nothing"],0],
+["Before running ads, first check?",["Only logo","Offer, audience and landing page","Nothing","Competitor age"],1]]
 };
-let student={}, answers=[], timerInt=null, secondsLeft=600, attemptId=null, currentQs=[];
-function shuffledQuestions(skill){
-  const qs=QUESTIONS[skill].map(q=>{
-    const order=q[1].map((o,j)=>j);
-    for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]];}
-    return [q[0],order.map(j=>q[1][j]),order.indexOf(q[2])];
-  });
-  for(let i=qs.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[qs[i],qs[k]]=[qs[k],qs[i]];}
-  return qs;
-}
+let student={},answers=[],currentQs=[],current=0,timerInt=null,secondsLeft=30,attemptId=null,selected=-1;
 const $=id=>document.getElementById(id);
-$('fee1').textContent=CONFIG.fee; $('fee2').textContent=CONFIG.fee;
 function show(id){['view-start','view-test','view-fail','view-pass','view-done','view-verify'].forEach(v=>$(v).classList.toggle('hidden',v!==id));window.scrollTo(0,0)}
-async function sb(path,method,body){
-  const r=await fetch(CONFIG.supabaseUrl+path,{method,headers:{apikey:CONFIG.supabaseKey,Authorization:'Bearer '+CONFIG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:body?JSON.stringify(body):undefined});
-  const t=await r.text(); let d=null; try{d=JSON.parse(t)}catch(e){}
-  return {ok:r.ok,status:r.status,data:d};
+function shuffledQuestions(skill){
+ const qs=QUESTIONS[skill].map(q=>{
+  const order=q[1].map((o,j)=>j);
+  for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
+  return [q[0],order.map(j=>q[1][j]),order.indexOf(q[2])];
+ });
+ for(let i=qs.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[qs[i],qs[k]]=[qs[k],qs[i]]}
+ return qs;
 }
+async function sb(path,method,body){
+ const r=await fetch(CONFIG.supabaseUrl+path,{method,headers:{apikey:CONFIG.supabaseKey,Authorization:'Bearer '+CONFIG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:body?JSON.stringify(body):undefined});
+ const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(e){}
+ return {ok:r.ok,status:r.status,data:d};
+}
+function renderQuestion(){
+ selected=-1;
+ const q=currentQs[current];
+ $('qcount').textContent='Question '+(current+1)+' / '+currentQs.length;
+ $('bar').style.width=(current/currentQs.length*100)+'%';
+ $('qtext').textContent=q[0];
+ $('options').innerHTML=q[1].map((o,j)=>`<button class="opt" data-o="${j}">${'ABCD'[j]}) ${o}</button>`).join('');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  selected=+b.dataset.o;
+  document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
+ });
+ $('btn-next').textContent=current===currentQs.length-1?'Submit':'Next';
+ secondsLeft=CONFIG.perQuestion;updateTimer();
+ clearInterval(timerInt);
+ timerInt=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0)nextQuestion()},1000);
+}
+function updateTimer(){$('timer').textContent=secondsLeft;$('timer').classList.toggle('low',secondsLeft<=5)}
+function nextQuestion(){
+ clearInterval(timerInt);
+ answers[current]=selected;
+ current++;
+ if(current>=currentQs.length)submitTest();else renderQuestion();
+}
+$('btn-next').onclick=nextQuestion;
 $('btn-start').onclick=()=>{
-  const name=$('f-name').value.trim(), phone=$('f-phone').value.trim(), skill=$('f-skill').value;
-  if(name.length<3) return alert('Apna poora naam likhein');
-  if(phone.replace(/\D/g,'').length<10) return alert('Sahi WhatsApp number likhein');
-  if(!skill) return alert('Skill select karein');
-  student={name,phone,skill}; answers=new Array(10).fill(-1);
-  currentQs=shuffledQuestions(skill);
-  const qs=currentQs;
-  $('questions').innerHTML=qs.map((q,i)=>`<div class="q"><p><b>Sawal ${i+1}:</b> ${q[0]}</p>`+
-    q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${'ABCD'[j]}) ${o}</button>`).join('')+`</div>`).join('');
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    answers[+b.dataset.q]=+b.dataset.o;
-    document.querySelectorAll(`.opt[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle('sel',x===b));
-    const done=answers.filter(a=>a>=0).length;
-    $('bar').style.width=(done*10)+'%'; $('qcount').textContent=done+' / 10 sawal ke jawab diye';
-  });
-  $('qcount').textContent='0 / 10 sawal ke jawab diye';
-  show('view-test'); secondsLeft=600;
-  timerInt=setInterval(()=>{secondsLeft--;
-    $('timer').textContent=Math.floor(secondsLeft/60)+':'+String(secondsLeft%60).padStart(2,'0');
-    $('timer').classList.toggle('low',secondsLeft<60);
-    if(secondsLeft<=0) submitTest();
-  },1000);
+ const name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),skill=$('f-skill').value;
+ if(name.length<3)return alert('Enter your full name');
+ if(phone.replace(/\D/g,'').length<10)return alert('Enter a valid WhatsApp number');
+ if(!skill)return alert('Select a skill');
+ student={name,phone,skill};
+ currentQs=shuffledQuestions(skill);
+ answers=new Array(currentQs.length).fill(-1);current=0;
+ show('view-test');renderQuestion();
 };
 async function submitTest(){
-  clearInterval(timerInt);
-  const qs=currentQs.length?currentQs:QUESTIONS[student.skill];
-  const correct=qs.filter((q,i)=>answers[i]===q[2]).length;
-  const score=correct*10, passed=score>=CONFIG.passMark;
-  student.score=score; student.passed=passed;
-  attemptId=Date.now()*1000+Math.floor(Math.random()*1000);
-  const r=await sb('/rest/v1/cert_attempts','POST',{id:attemptId,name:student.name,phone:student.phone,skill:student.skill,score,passed,status:passed?'passed':'failed',answers});
-  if(!r.ok) attemptId=null;
-  if(passed){$('pass-score').textContent=score+'%';show('view-pass')}
-  else{$('fail-score').textContent=score+'%';show('view-fail')}
+ clearInterval(timerInt);
+ const correct=currentQs.filter((q,i)=>answers[i]===q[2]).length;
+ const score=Math.round(correct/currentQs.length*100),passed=score>=CONFIG.passMark;
+ student.score=score;student.passed=passed;
+ attemptId=Date.now()*1000+Math.floor(Math.random()*1000);
+ const r=await sb('/rest/v1/cert_attempts','POST',{id:attemptId,name:student.name,phone:student.phone,skill:student.skill,score,passed,status:passed?'passed':'failed',answers});
+ if(!r.ok)attemptId=null;
+ if(passed){$('pass-score').textContent=score+'%';show('view-pass')}
+ else{$('fail-score').textContent=score+'%';show('view-fail')}
 }
-$('btn-submit').onclick=()=>{
-  if(answers.includes(-1)&&!confirm('Kuch sawal reh gaye hain. Phir bhi submit karein?'))return;
-  submitTest();
+$('btn-copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('iban').textContent.trim());$('btn-copy').textContent='Copied'}
+ catch(e){const r=document.createRange();r.selectNode($('iban'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');$('btn-copy').textContent='Copied'}
+ setTimeout(()=>$('btn-copy').textContent='Copy IBAN',2000);
 };
 $('btn-claim').onclick=async()=>{
-  $('btn-claim').disabled=true;$('btn-claim').textContent='Submit ho raha hai...';
-  let shot=null;
-  const f=$('f-shot').files[0];
-  if(f){ shot=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(f)}); }
-  if(attemptId){
-    await sb('/rest/v1/cert_attempts?id=eq.'+attemptId,'PATCH',{status:'claim_submitted',payment_screenshot:shot});
-  }else{
-    await sb('/rest/v1/cert_attempts','POST',{id:Date.now()*1000+Math.floor(Math.random()*1000),name:student.name,phone:student.phone,skill:student.skill,score:student.score,passed:true,status:'claim_submitted',payment_screenshot:shot});
-  }
-  show('view-done');
+ $('btn-claim').disabled=true;$('btn-claim').textContent='Submitting...';
+ let shot=null;const f=$('f-shot').files[0];
+ if(f)shot=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(f)});
+ if(attemptId)await sb('/rest/v1/cert_attempts?id=eq.'+attemptId,'PATCH',{status:'claim_submitted',payment_screenshot:shot});
+ else await sb('/rest/v1/cert_attempts','POST',{id:Date.now()*1000+Math.floor(Math.random()*1000),name:student.name,phone:student.phone,skill:student.skill,score:student.score,passed:true,status:'claim_submitted',payment_screenshot:shot});
+ show('view-done');
 };
 $('link-verify').onclick=e=>{e.preventDefault();show('view-verify')};
 async function verify(id){
-  const r=await sb('/rest/v1/rpc/verify_cert','POST',{p_id:id.trim().toUpperCase()});
-  const row=r.ok&&r.data&&r.data[0];
-  $('v-result').innerHTML=row?
-    `<p class="verify-ok">✓ VERIFIED</p><table>
-     <tr><td>Naam</td><td><b>${row.name}</b></td></tr>
-     <tr><td>Skill</td><td>${row.skill}</td></tr>
-     <tr><td>Score</td><td>${row.score}%</td></tr>
-     <tr><td>Date</td><td>${new Date(row.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</td></tr>
-     <tr><td>Certificate ID</td><td>${row.cert_id}</td></tr></table>`
-    :`<p class="verify-no">✗ Not Found</p><p class="note">Ye ID hamare record mein nahi mili. ID dobara check karein.</p>`;
+ const r=await sb('/rest/v1/rpc/verify_cert','POST',{p_id:id.trim().toUpperCase()});
+ const row=r.ok&&r.data&&r.data[0];
+ $('v-result').innerHTML=row?
+ `<p class="verify-ok">✓ VERIFIED</p><table>
+ <tr><td>Name</td><td><b>${row.name}</b></td></tr>
+ <tr><td>Skill</td><td>${row.skill}</td></tr>
+ <tr><td>Score</td><td>${row.score}%</td></tr>
+ <tr><td>Date</td><td>${new Date(row.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</td></tr>
+ <tr><td>Certificate ID</td><td>${row.cert_id}</td></tr></table>`
+ :`<p class="verify-no">✗ Not Found</p>`;
 }
 $('btn-verify').onclick=()=>verify($('v-id').value);
 const vid=new URLSearchParams(location.search).get('verify');
