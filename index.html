@@ -176,7 +176,16 @@ const QUESTIONS = {
 ["Page ki bio mein sab se zaroori?",["Shayari","Kya service hai + rabta","Emojis","Khali chorna"],1],
 ["Client report mein kya dikhayein?",["Sirf likes","Reach, engagement, leads/sales","Apni photo","Kuch nahi"],1]]
 };
-let student={}, answers=[], timerInt=null, secondsLeft=600, attemptId=null;
+let student={}, answers=[], timerInt=null, secondsLeft=600, attemptId=null, currentQs=[];
+function shuffledQuestions(skill){
+  const qs=QUESTIONS[skill].map(q=>{
+    const order=q[1].map((o,j)=>j);
+    for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]];}
+    return [q[0],order.map(j=>q[1][j]),order.indexOf(q[2])];
+  });
+  for(let i=qs.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[qs[i],qs[k]]=[qs[k],qs[i]];}
+  return qs;
+}
 const $=id=>document.getElementById(id);
 $('fee1').textContent=CONFIG.fee; $('fee2').textContent=CONFIG.fee;
 function show(id){['view-start','view-test','view-fail','view-pass','view-done','view-verify'].forEach(v=>$(v).classList.toggle('hidden',v!==id));window.scrollTo(0,0)}
@@ -191,7 +200,8 @@ $('btn-start').onclick=()=>{
   if(phone.replace(/\D/g,'').length<10) return alert('Sahi WhatsApp number likhein');
   if(!skill) return alert('Skill select karein');
   student={name,phone,skill}; answers=new Array(10).fill(-1);
-  const qs=QUESTIONS[skill];
+  currentQs=shuffledQuestions(skill);
+  const qs=currentQs;
   $('questions').innerHTML=qs.map((q,i)=>`<div class="q"><p><b>Sawal ${i+1}:</b> ${q[0]}</p>`+
     q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${'ABCD'[j]}) ${o}</button>`).join('')+`</div>`).join('');
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -210,7 +220,7 @@ $('btn-start').onclick=()=>{
 };
 async function submitTest(){
   clearInterval(timerInt);
-  const qs=QUESTIONS[student.skill];
+  const qs=currentQs.length?currentQs:QUESTIONS[student.skill];
   const correct=qs.filter((q,i)=>answers[i]===q[2]).length;
   const score=correct*10, passed=score>=CONFIG.passMark;
   student.score=score; student.passed=passed;
