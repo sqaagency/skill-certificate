@@ -50,44 +50,44 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <button class="btn small gold" id="btn-refresh" style="float:right">⟳ Refresh</button>
 <p class="note" id="refresh-msg"></p></div>
 
-<div class="card"><h2>💰 Pending Payment Claims <span class="badge" id="claim-badge">0</span></h2>
-<p class="note">Jis ne pay/claim kiya hai wo yahan ayega. Screenshot par click = bara view. Payment check karke Approve dabao, certificate ban jayega.</p>
+<div class="card"><h2>Pending Payment Claims <span class="badge" id="claim-badge">0</span></h2>
+
 <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name / WhatsApp / Email</th><th>Skill</th><th>Score</th><th>Amount</th><th>Screenshot</th><th>Action</th></tr></thead>
 <tbody id="claim-rows"></tbody></table></div></div>
 
-<div class="card"><h2>🎓 Manual Certificate (baghair quiz, baghair paisay)</h2>
+<div class="card"><h2>Manual Certificate</h2>
 <div class="grid"><div><label>Student name</label><input id="m-name"></div>
 <div><label>Skill / Course</label><select id="m-skill"><option>Graphic Design</option><option>Video Editing</option><option>Social Media Marketing</option><option>Web Development</option><option>WordPress Development</option><option>SEO</option><option>Amazon Virtual Assistant</option><option>Freelancing</option><option>Microsoft Excel</option><option>Computer Fundamentals</option><option>Spoken English</option><option>Digital Marketing</option><option>Content Writing</option><option>UI/UX Design</option><option>Mobile App Development</option><option>Data Entry</option><option>Accounting & Bookkeeping</option><option>Photo Editing</option><option>YouTube Content Creation</option><option>Shopify Store Management</option><option>Cyber Security</option><option>Ethical Hacking</option><option>Networking</option><option>Office Management</option><option>MS Office Suite</option><option>Canva Design</option><option>AI Development</option><option>Python Programming</option><option>JavaScript Development</option><option>React Development</option><option>Data Science</option><option>Machine Learning</option><option>Cloud Computing</option><option>DevOps</option><option>SQL & Databases</option><option>Android Development</option><option>Flutter Development</option><option>iOS Development</option><option>Game Development</option><option>Blockchain Development</option><option>Prompt Engineering</option><option>Motion Graphics & Animation</option><option>3D Design with Blender</option><option>Photography</option><option>Audio Editing & Podcasting</option><option>E-commerce Management</option><option>Dropshipping</option><option>Virtual Assistance</option><option>Project Management</option><option>Business Communication</option></select></div>
 <div><label>Score %</label><input id="m-score" type="number" min="0" max="100" value="100"></div>
 <div><label>WhatsApp (optional)</label><input id="m-phone"></div>
 <div><label>Email (optional)</label><input id="m-email" type="email"></div></div>
-<button class="btn gold" id="btn-manual">Certificate Banao</button><p class="note" id="manual-msg"></p></div>
+<button class="btn gold" id="btn-manual">Create Certificate</button><p class="note" id="manual-msg"></p></div>
 
-<div class="card"><h2>⭐ Premium Users (in ko paise nahi dene)</h2>
+<div class="card"><h2>Premium Users</h2>
 <div class="grid"><div><label>Email</label><input id="p-email" type="email" placeholder="student@email.com"></div>
 <div><label>Note (optional)</label><input id="p-note"></div></div>
-<button class="btn" id="btn-premium">Premium Banao</button><p class="note" id="premium-msg"></p>
+<button class="btn" id="btn-premium">Add Premium User</button><p class="note" id="premium-msg"></p>
 <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Email</th><th>Note</th><th>Since</th><th></th></tr></thead><tbody id="premium-rows"></tbody></table></div></div>
 
-<div class="card"><h2>🎟️ Coupons</h2>
+<div class="card"><h2>Coupons</h2>
 <div class="grid">
 <div><label>Coupon code</label><input id="c-code" placeholder="WELCOME50" style="text-transform:uppercase"></div>
 <div><label>Discount type</label><select id="c-type"><option value="percent">% off</option><option value="amount">Rs amount off</option></select></div>
-<div><label>Discount value (% ya Rs)</label><input id="c-value" type="number" min="1" value="50"></div>
-<div><label>Total kitni bar use ho sakta hai (0 = unlimited)</label><input id="c-max" type="number" min="0" value="0"></div>
-<div><label>Ek user kitni bar (0 = unlimited)</label><input id="c-per" type="number" min="0" value="1"></div>
-<div><label>Valid kitne hours (0 = hamesha)</label><input id="c-hours" type="number" min="0" value="0"></div>
-<div><label>Ya valid date tak</label><input id="c-date" type="datetime-local"></div></div>
-<button class="btn gold" id="btn-coupon">Coupon Banao</button><p class="note" id="coupon-msg"></p>
+<div><label>Discount value</label><input id="c-value" type="number" min="1" value="50"></div>
+<div><label>Total uses (0 = unlimited)</label><input id="c-max" type="number" min="0" value="0"></div>
+<div><label>Uses per user (0 = unlimited)</label><input id="c-per" type="number" min="0" value="1"></div>
+<div><label>Valid hours (0 = no expiry)</label><input id="c-hours" type="number" min="0" value="0"></div>
+<div><label>Valid until</label><input id="c-date" type="datetime-local"></div></div>
+<button class="btn gold" id="btn-coupon">Create Coupon</button><p class="note" id="coupon-msg"></p>
 <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Code</th><th>Discount</th><th>Used / Limit</th><th>Per user</th><th>Valid till</th><th>Status</th><th></th></tr></thead><tbody id="coupon-rows"></tbody></table></div>
-<h2 style="margin-top:20px">Coupon usage</h2>
+<h2 style="margin-top:20px">Coupon Usage</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Code</th><th>Email</th><th>Phone</th></tr></thead><tbody id="use-rows"></tbody></table></div></div>
 
-<div class="card"><h2>📋 All Attempts</h2><div style="overflow-x:auto"><table>
+<div class="card"><h2>All Attempts</h2><div style="overflow-x:auto"><table>
 <thead><tr><th>Date</th><th>Name / WhatsApp</th><th>Skill</th><th>Score</th><th>Status</th><th>Screenshot</th><th>Action</th></tr></thead>
 <tbody id="rows"></tbody></table></div></div>
 </section></div>
-<div id="modal" onclick="this.style.display='none'"><img id="modal-img"><p style="color:#fff;margin-top:10px">Band karne ke liye kahin bhi click karo</p></div>
+<div id="modal" onclick="this.style.display='none'"><img id="modal-img"><p style="color:#fff;margin-top:10px"></p></div>
 <div id="cert"></div>
 <script>
 const U='https://vrguzimexivngemtffxe.supabase.co',K='sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0';
@@ -99,9 +99,9 @@ async function api(path,method,body,auth){
  const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(e){}return{ok:r.ok,data:d}}
 $('btn-login').onclick=async()=>{
  const r=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pass').value});
- if(!r.ok||!r.data.access_token){$('login-msg').textContent='Login fail — password check karein.';return}
+ if(!r.ok||!r.data.access_token){$('login-msg').textContent='Invalid email or password.';return}
  token=r.data.access_token;$('login').classList.add('hidden');$('panel').classList.remove('hidden');load();};
-function shotCell(x){return x.payment_screenshot?`<img class="thumb" src="${x.payment_screenshot}" onclick="viewShot(${x.id})" title="Bara dekho">`:'—'}
+function shotCell(x){return x.payment_screenshot?`<img class="thumb" src="${x.payment_screenshot}" onclick="viewShot(${x.id})" title="View">`:'—'}
 function viewShot(id){const x=attempts.find(a=>a.id===id);if(x){$('modal-img').src=x.payment_screenshot;$('modal').style.display='block'}}
 async function load(){
  const b=$('btn-refresh');b.disabled=true;b.textContent='⟳ Refreshing...';
@@ -115,8 +115,8 @@ async function load(){
   if(!a.ok)throw new Error(JSON.stringify(a.data));
   attempts=a.data||[];issued=c.data||[];premium=p.ok?p.data||[]:[];coupons=cp.ok?cp.data||[]:[];uses=u.ok?u.data||[]:[];
   render();
-  $('refresh-msg').textContent='Updated: '+new Date().toLocaleTimeString('en-GB')+((!p.ok||!cp.ok)?' — ⚠️ Premium/Coupon tables nahi mile, upgrade SQL run karo.':'');
- }catch(e){$('refresh-msg').textContent='Refresh fail: '+e.message}
+  $('refresh-msg').textContent='Updated: '+new Date().toLocaleTimeString('en-GB')+((!p.ok||!cp.ok)?'':'');
+ }catch(e){$('refresh-msg').textContent='Refresh failed: '+e.message}
  b.disabled=false;b.textContent='⟳ Refresh';}
 $('btn-refresh').onclick=load;
 function render(){
@@ -125,29 +125,29 @@ function render(){
  $('stats').textContent=`Attempts: ${attempts.length} • Pass: ${attempts.filter(x=>x.passed).length} • Pending claims: ${claims.length} • Certificates: ${issued.length} • Premium: ${premium.length}`;
  $('claim-rows').innerHTML=claims.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
   <td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td><td>${esc(x.skill)}</td><td>${x.score}%</td>
-  <td>${x.is_premium?'⭐ Premium FREE':x.amount_due!=null?'Rs '+x.amount_due:'Rs 999'}${x.coupon_code?'<br>🎟️ '+esc(x.coupon_code):''}</td>
-  <td>${shotCell(x)}</td><td><button class="btn small gold" onclick="approve(${x.id})">✅ Approve + Certificate</button></td></tr>`).join('')
-  ||'<tr><td colspan="7">Abhi koi pending claim nahi.</td></tr>';
+  <td>${x.is_premium?'Premium — Free':x.amount_due!=null?'Rs '+x.amount_due:'Rs 999'}${x.coupon_code?'<br>'+esc(x.coupon_code):''}</td>
+  <td>${shotCell(x)}</td><td><button class="btn small gold" onclick="approve(${x.id})">Approve</button></td></tr>`).join('')
+  ||'<tr><td colspan="7">No pending claims.</td></tr>';
  $('rows').innerHTML=attempts.map(x=>{const cert=issued.find(i=>i.attempt_id===x.id);
-  const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Claim pending</span>':x.passed?'<span class="pill pass">Pass — payment pending</span>':'<span class="pill fail">Fail</span>';
+  const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Pending claim</span>':x.passed?'<span class="pill pass">Passed</span>':'<span class="pill fail">Fail</span>';
   return `<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td><td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td>
   <td>${esc(x.skill)}</td><td>${x.score}%</td><td>${pill}${cert?'<br>'+cert.cert_id:''}</td><td>${shotCell(x)}</td>
   <td>${cert?`<button class="btn small gold" onclick="showCert('${cert.cert_id}')">Certificate</button>`:''}</td></tr>`}).join('')
-  ||'<tr><td colspan="7">Abhi koi attempt nahi.</td></tr>';
+  ||'<tr><td colspan="7">No attempts.</td></tr>';
  $('premium-rows').innerHTML=premium.map(x=>`<tr><td><b>${esc(x.email)}</b></td><td>${esc(x.note||'')}</td><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
-  <td><button class="btn small" onclick="removePremium('${esc(x.email)}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4">Koi premium user nahi.</td></tr>';
+  <td><button class="btn small" onclick="removePremium('${esc(x.email)}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4">No premium users.</td></tr>';
  $('coupon-rows').innerHTML=coupons.map(x=>{const used=uses.filter(u=>u.code===x.code).length;
   return `<tr><td><b>${esc(x.code)}</b></td><td>${x.percent_off?x.percent_off+'% off':'Rs '+x.amount_off+' off'}</td>
   <td>${used} / ${x.max_uses||'∞'}</td><td>${x.per_user_limit||'∞'}</td>
-  <td>${x.valid_until?new Date(x.valid_until).toLocaleString('en-GB'):'Hamesha'}</td><td>${x.active?'✅ Active':'⛔ Off'}</td>
-  <td><button class="btn small" onclick="toggleCoupon('${esc(x.code)}',${!x.active})">${x.active?'Off karo':'On karo'}</button></td></tr>`}).join('')
-  ||'<tr><td colspan="7">Koi coupon nahi.</td></tr>';
+  <td>${x.valid_until?new Date(x.valid_until).toLocaleString('en-GB'):'No expiry'}</td><td>${x.active?'Active':'Inactive'}</td>
+  <td><button class="btn small" onclick="toggleCoupon('${esc(x.code)}',${!x.active})">${x.active?'Deactivate':'Activate'}</button></td></tr>`}).join('')
+  ||'<tr><td colspan="7">No coupons.</td></tr>';
  $('use-rows').innerHTML=uses.map(x=>`<tr><td>${new Date(x.used_at).toLocaleString('en-GB')}</td><td><b>${esc(x.code)}</b></td><td>${esc(x.email||'')}</td><td>${esc(x.phone||'')}</td></tr>`).join('')
-  ||'<tr><td colspan="4">Coupon abhi use nahi hua.</td></tr>';}
+  ||'<tr><td colspan="4">No coupon usage.</td></tr>';}
 function newCertId(){const y=new Date().getFullYear();let id;
  do{id='ISA-'+y+'-'+String(Math.floor(1000+Math.random()*9000))}while(issued.find(i=>i.cert_id===id));return id}
 async function approve(attemptId){
- if(!confirm('Payment confirm hai? Certificate issue kar dein?'))return;
+ if(!confirm('Issue certificate?'))return;
  const x=attempts.find(a=>a.id===attemptId),certId=newCertId();
  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:x.id,name:x.name,phone:x.phone,email:x.email||null,skill:x.skill,score:x.score},token);
  if(!r.ok)return alert('Error: '+JSON.stringify(r.data));
@@ -155,22 +155,22 @@ async function approve(attemptId){
  await load();showCert(certId);}
 $('btn-manual').onclick=async()=>{
  const name=$('m-name').value.trim(),skill=$('m-skill').value,score=Math.max(0,Math.min(100,+$('m-score').value||0));
- if(name.length<3)return alert('Student ka naam likho');
+ if(name.length<3)return alert('Enter student name');
  const certId=newCertId();
  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:null,name,phone:$('m-phone').value.trim()||null,email:$('m-email').value.trim().toLowerCase()||null,skill,score},token);
  if(!r.ok)return $('manual-msg').textContent='Error: '+JSON.stringify(r.data);
- $('manual-msg').textContent='✅ Certificate ban gaya: '+certId;await load();showCert(certId);};
+ $('manual-msg').textContent='Certificate created: '+certId;await load();showCert(certId);};
 $('btn-premium').onclick=async()=>{
  const email=$('p-email').value.trim().toLowerCase();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert('Sahi email likho');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert('Enter a valid email');
  const r=await api('/rest/v1/cert_premium_users','POST',{email,note:$('p-note').value.trim()||null},token);
- $('premium-msg').textContent=r.ok?'✅ '+email+' premium ban gaya — ab is email se certificate FREE milega.':'Error: '+JSON.stringify(r.data);
+ $('premium-msg').textContent=r.ok?''+email+' added as premium user.':'Error: '+JSON.stringify(r.data);
  if(r.ok){$('p-email').value='';$('p-note').value='';load()}};
-async function removePremium(email){if(!confirm(email+' premium se remove karein?'))return;
+async function removePremium(email){if(!confirm(email+' — remove premium access?'))return;
  await api('/rest/v1/cert_premium_users?email=eq.'+encodeURIComponent(email),'DELETE',null,token);load();}
 $('btn-coupon').onclick=async()=>{
  const code=$('c-code').value.trim().toUpperCase(),val=+$('c-value').value||0;
- if(code.length<3||val<=0)return alert('Code aur discount value likho');
+ if(code.length<3||val<=0)return alert('Enter coupon code and discount');
  let valid=null;const hours=+$('c-hours').value||0;
  if($('c-date').value)valid=new Date($('c-date').value).toISOString();
  else if(hours>0)valid=new Date(Date.now()+hours*3600e3).toISOString();
@@ -178,7 +178,7 @@ $('btn-coupon').onclick=async()=>{
   amount_off:$('c-type').value==='amount'?val:0,max_uses:+$('c-max').value||0,
   per_user_limit:+$('c-per').value||0,valid_until:valid,active:true};
  const r=await api('/rest/v1/cert_coupons','POST',body,token);
- $('coupon-msg').textContent=r.ok?'✅ Coupon '+code+' ban gaya.':'Error: '+JSON.stringify(r.data);
+ $('coupon-msg').textContent=r.ok?'Coupon '+code+' created.':'Error: '+JSON.stringify(r.data);
  if(r.ok)load();};
 async function toggleCoupon(code,active){
  await api('/rest/v1/cert_coupons?code=eq.'+encodeURIComponent(code),'PATCH',{active},token);load();}

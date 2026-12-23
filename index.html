@@ -53,7 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 <section id="view-start" class="card">
 <label>Full name</label>
 <input id="f-name" placeholder="Muhammad Ahmed" autocomplete="name">
-<label>Email (premium users ke liye)</label>
+<label>Email</label>
 <input id="f-email" type="email" placeholder="you@email.com" autocomplete="email">
 <label>WhatsApp number</label>
 <input id="f-phone" placeholder="03XX-XXXXXXX" inputmode="tel" autocomplete="tel">
@@ -127,20 +127,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 </section>
 
 <section id="view-fail" class="card hidden">
-<div class="big">💪</div>
+<div class="big"></div>
 <h2 class="center">Not passed</h2>
 <div class="score" id="fail-score"></div>
-<p class="center sub">No payment taken. Try again free after 7 days.</p>
+<p class="center sub">Try again after 7 days.</p>
 <button class="btn plain" onclick="location.reload()">OK</button>
 </section>
 
 <section id="view-pass" class="card hidden">
-<div class="big">🎉</div>
+<div class="big"></div>
 <h2 class="center">Passed</h2>
 <div class="score" id="pass-score"></div>
 <p class="center sub" id="fee-line">Pay <b>Rs 999</b> for your certificate:</p>
 <div id="coupon-box">
-<label>Coupon code (agar hai)</label>
+<label>Coupon code</label>
 <div style="display:flex;gap:8px"><input id="f-coupon" placeholder="COUPON" style="flex:1;text-transform:uppercase"><button class="copybtn" id="btn-coupon" type="button">Apply</button></div>
 <p class="note" id="coupon-msg"></p></div>
 <div class="paybox" id="paybox">
@@ -152,13 +152,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 <label>Payment screenshot</label>
 <input type="file" id="f-shot" accept="image/*">
 <button class="btn" id="btn-claim">Submit Claim</button>
-<p class="note">Certificate will be sent on WhatsApp after payment approval.</p>
+<p class="note"></p>
 </section>
 
 <section id="view-done" class="card hidden">
-<div class="big">✅</div>
+<div class="big"></div>
 <h2 class="center">Claim received</h2>
-<p class="center sub">Certificate will be sent on WhatsApp after payment approval.</p>
+<p class="center sub"></p>
 </section>
 
 <section id="view-verify" class="card hidden">
@@ -267,7 +267,7 @@ async function checkPremium(){
  if(!student.email)return;
  const r=await sb('/rest/v1/rpc/is_premium','POST',{p_email:student.email});
  if(r.ok&&r.data===true){isPremium=true;finalFee=0;
-  $('fee-line').innerHTML='⭐ <b>Premium user — certificate FREE hai, paise nahi dene.</b>';
+  $('fee-line').innerHTML=' <b>Premium — Free</b>';
   $('paybox').style.display='none';$('coupon-box').style.display='none';
   $('f-shot').style.display='none';document.querySelector('label[for]') ;
   $('btn-claim').textContent='Claim Free Certificate';}
@@ -279,8 +279,8 @@ $('btn-coupon').onclick=async()=>{
  const d=r.data;
  if(!r.ok||!d||!d.valid){appliedCoupon='';finalFee=999;$('coupon-msg').textContent='❌ '+((d&&d.reason)||'Coupon check failed');$('fee-line').innerHTML='Pay <b>Rs 999</b> for your certificate:';return}
  appliedCoupon=code;finalFee=d.final;
- $('coupon-msg').textContent='✅ Coupon lag gaya';
- $('fee-line').innerHTML=finalFee===0?'🎉 <b>Coupon se certificate FREE hai.</b>':'Pay <b>Rs '+finalFee+'</b> (Rs 999 se discount ke baad):';
+ $('coupon-msg').textContent='Coupon applied';
+ $('fee-line').innerHTML=finalFee===0?' <b>Coupon se certificate FREE hai.</b>':'Pay <b>Rs '+finalFee+'</b> (Rs 999 se discount ke baad):';
  if(finalFee===0){$('paybox').style.display='none';$('f-shot').style.display='none';$('btn-claim').textContent='Claim Free Certificate'}
 };
 $('btn-copy').onclick=async()=>{
