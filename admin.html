@@ -15,6 +15,7 @@ input,select{width:100%;padding:12px;border:1px solid #b9cbe2;border-radius:10px
 .btn{padding:11px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:inherit;font-size:15px;cursor:pointer;margin-top:14px}
 .btn.gold{background:linear-gradient(135deg,#a8841c,var(--gold));color:#fff;font-weight:bold}
 .btn.small{padding:7px 12px;font-size:13px;margin:0 4px 4px 0}.btn:disabled{opacity:.5}
+.btn.danger{background:linear-gradient(135deg,#8f1d12,var(--red))}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:#eef4fb}
 .pill.pass{background:#ecfdf3;color:var(--green)}.pill.fail{background:#fef3f2;color:var(--red)}.pill.claim{background:#fff4d6;color:#8a6d14;font-weight:bold}
@@ -71,8 +72,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 
 <div class="card"><h2>Issued Certificates <span class="badge" id="issued-badge">0</span></h2>
 <div class="grid"><div><label>Search</label><input id="issued-search" placeholder="Name, course, certificate no, phone or email"></div></div>
-<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Certificate No</th><th>Name / WhatsApp / Email</th><th>Course</th><th>Score</th><th>Type</th><th>Action</th></tr></thead>
-<tbody id="issued-rows"></tbody></table></div></div>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Certificate No</th><th>Name / WhatsApp / Email</th><th>Course</th><th>Score</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="issued-rows"></tbody></table></div><p class="note" id="issued-msg"></p></div>
 
 <div class="card"><h2>Premium Users</h2>
 <div class="grid"><div><label>Email</label><input id="p-email" type="email" placeholder="student@email.com"></div>
@@ -225,8 +226,29 @@ function renderIssued(){
   <td><b>${esc(c.cert_id)}</b></td><td><b>${esc(c.name)}</b><br>${esc(c.phone||'')}${c.email?'<br>'+esc(c.email):''}</td>
   <td>${esc(c.skill)}</td><td>${c.score}%</td>
   <td><span class="pill ${c.attempt_id?'pass':'claim'}">${c.attempt_id?'Approved':'Manual'}</span></td>
-  <td><button class="btn small gold" onclick="showCert('${esc(c.cert_id)}')">Certificate</button></td></tr>`).join('')
-  ||'<tr><td colspan="7">No certificates issued.</td></tr>';}
+  <td><span class="pill pass">✓ Verified</span></td>
+  <td><button class="btn small gold" onclick="showCert('${esc(c.cert_id)}')">Certificate</button><button class="btn small" onclick="verifyIssued('${esc(c.cert_id)}')">Verify</button><button class="btn small danger" onclick="deleteIssued('${esc(c.cert_id)}')">Delete</button></td></tr>`).join('')
+  ||'<tr><td colspan="8">No certificates issued.</td></tr>';}
+async function verifyIssued(certId){
+ const r=await api('/rest/v1/rpc/verify_cert','POST',{p_id:certId},token);
+ const c=r.ok&&r.data&&r.data[0];
+ const url=location.href.replace(/admin\.html.*$/,'')+'?verify='+encodeURIComponent(certId);
+ $('detail-content').innerHTML=c?`<h2>✓ Verified</h2>
+  <p><b>${esc(c.name)}</b> • ${esc(c.skill)} • ${c.score}%<br>Certificate No: <b>${esc(c.cert_id)}</b><br>Issued: ${new Date(c.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
+  <p style="margin-top:14px"><a href="${url}" target="_blank" rel="noopener">Open public verification page</a></p>`
+ :`<h2>✗ Not Found</h2><p>Certificate <b>${esc(certId)}</b> does not verify. It may have been deleted.</p>`;
+ $('detail-modal').style.display='block';}
+async function deleteIssued(certId){
+ const c=issued.find(i=>i.cert_id===certId);if(!c)return;
+ if(!confirm('Delete certificate '+certId+' for '+c.name+'?\n\nIt will be removed permanently and will no longer verify. This cannot be undone.'))return;
+ const r=await api('/rest/v1/cert_issued?cert_id=eq.'+encodeURIComponent(certId),'DELETE',null,token);
+ if(!r.ok||!r.data||!r.data.length){$('issued-msg').textContent='Delete failed: '+(r.ok?'certificate not found or no permission.':JSON.stringify(r.data));return}
+ issued=issued.filter(i=>i.cert_id!==certId);
+ if(c.attempt_id&&!issued.find(i=>i.attempt_id===c.attempt_id)){
+  const x=attempts.find(a=>a.id===c.attempt_id);
+  if(x&&x.status==='issued'){x.status='claim_submitted';await api('/rest/v1/cert_attempts?id=eq.'+x.id,'PATCH',{status:'claim_submitted'},token);}}
+ render();
+ $('issued-msg').textContent='Deleted: '+certId+' — it will no longer verify.';}
 function render(){
  const claims=attempts.filter(x=>x.status==='claim_submitted'&&!issued.find(i=>i.attempt_id===x.id));
  $('claim-badge').textContent=claims.length;
