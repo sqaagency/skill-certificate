@@ -23,6 +23,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 .thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
 #modal{display:none;position:fixed;inset:0;background:rgba(4,20,45,.85);z-index:50;text-align:center;padding:20px;overflow:auto}
 #modal img{max-width:96%;max-height:88vh;border-radius:12px}
+#detail-modal{display:none;position:fixed;inset:0;background:rgba(4,20,45,.72);z-index:60;padding:18px;overflow:auto}
+.detail-box{background:#fff;max-width:920px;margin:0 auto;border-radius:16px;padding:20px}
+.detail-box h2{margin-right:90px}.detail-close{float:right}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.summary span{background:#eef4fb;border-radius:999px;padding:5px 11px;font-size:13px}
+.q-correct{color:var(--green);font-weight:bold}.q-wrong{color:var(--red);font-weight:bold}.q-missed{color:#8a6d14;font-weight:bold}.q-partial{color:var(--blue);font-weight:bold}.q-not_reached{color:var(--muted);font-weight:bold}
 #cert{display:none}@media print{body>*{display:none}#cert{display:block!important}}
 .cert{width:1100px;height:778px;margin:0 auto;background:#fdfaf0;color:#16233f;border:10px solid #12294d;padding:14px;text-align:center;position:relative;font-family:Arial,sans-serif}
 .cert .in{border:2px solid #c8a45c;height:100%;padding:34px 60px 26px;position:relative;overflow:hidden}
@@ -57,7 +62,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 
 <div class="card"><h2>Manual Certificate</h2>
 <div class="grid"><div><label>Student name</label><input id="m-name"></div>
-<div><label>Skill / Course</label><select id="m-skill"><option>Graphic Design</option><option>Video Editing</option><option>Social Media Marketing</option><option>Web Development</option><option>WordPress Development</option><option>SEO</option><option>Amazon Virtual Assistant</option><option>Freelancing</option><option>Microsoft Excel</option><option>Computer Fundamentals</option><option>Spoken English</option><option>Digital Marketing</option><option>Content Writing</option><option>UI/UX Design</option><option>Mobile App Development</option><option>Data Entry</option><option>Accounting & Bookkeeping</option><option>Photo Editing</option><option>YouTube Content Creation</option><option>Shopify Store Management</option><option>Cyber Security</option><option>Ethical Hacking</option><option>Networking</option><option>Office Management</option><option>MS Office Suite</option><option>Canva Design</option><option>AI Development</option><option>Python Programming</option><option>JavaScript Development</option><option>React Development</option><option>Data Science</option><option>Machine Learning</option><option>Cloud Computing</option><option>DevOps</option><option>SQL & Databases</option><option>Android Development</option><option>Flutter Development</option><option>iOS Development</option><option>Game Development</option><option>Blockchain Development</option><option>Prompt Engineering</option><option>Motion Graphics & Animation</option><option>3D Design with Blender</option><option>Photography</option><option>Audio Editing & Podcasting</option><option>E-commerce Management</option><option>Dropshipping</option><option>Virtual Assistance</option><option>Project Management</option><option>Business Communication</option></select></div>
+<div><label>Skill / Course</label><select id="m-skill"><option>Graphic Design</option><option>Video Editing</option><option>Social Media Marketing</option><option>Web Development</option><option>WordPress Development</option><option>SEO</option><option>Amazon Virtual Assistant</option><option>Freelancing</option><option>Microsoft Excel</option><option>Computer Fundamentals</option><option>Spoken English</option><option>Digital Marketing</option><option>Content Writing</option><option>UI/UX Design</option><option>Mobile App Development</option><option>Data Entry</option><option>Accounting & Bookkeeping</option><option>Photo Editing</option><option>YouTube Content Creation</option><option>Shopify Store Management</option><option>Cyber Security</option><option>Ethical Hacking</option><option>Networking</option><option>Office Management</option><option>MS Office Suite</option><option>Canva Design</option><option>AI Development</option><option>Python Programming</option><option>JavaScript Development</option><option>React Development</option><option>Data Science</option><option>Machine Learning</option><option>Cloud Computing</option><option>DevOps</option><option>SQL & Databases</option><option>Android Development</option><option>Flutter Development</option><option>iOS Development</option><option>Game Development</option><option>Blockchain Development</option><option>Prompt Engineering</option><option>Motion Graphics & Animation</option><option>3D Design with Blender</option><option>Photography</option><option>Audio Editing & Podcasting</option><option>E-commerce Management</option><option>Dropshipping</option><option>Virtual Assistance</option><option>Project Management</option><option>Business Communication</option><option value="__other">Other</option></select></div>
+<div id="m-other-wrap" class="hidden"><label>Course name</label><input id="m-other" placeholder="Enter course name"></div>
 <div><label>Score %</label><input id="m-score" type="number" min="0" max="100" value="100"></div>
 <div><label>WhatsApp (optional)</label><input id="m-phone"></div>
 <div><label>Email (optional)</label><input id="m-email" type="email"></div></div>
@@ -84,10 +90,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Code</th><th>Email</th><th>Phone</th></tr></thead><tbody id="use-rows"></tbody></table></div></div>
 
 <div class="card"><h2>All Attempts</h2><div style="overflow-x:auto"><table>
-<thead><tr><th>Date</th><th>Name / WhatsApp</th><th>Skill</th><th>Score</th><th>Status</th><th>Screenshot</th><th>Action</th></tr></thead>
+<thead><tr><th>Date</th><th>Name / WhatsApp</th><th>Skill</th><th>Score</th><th>Result</th><th>Status</th><th>Screenshot</th><th>Action</th></tr></thead>
 <tbody id="rows"></tbody></table></div></div>
 </section></div>
 <div id="modal" onclick="this.style.display='none'"><img id="modal-img"><p style="color:#fff;margin-top:10px"></p></div>
+<div id="detail-modal"><div class="detail-box"><button class="btn small detail-close" onclick="document.getElementById('detail-modal').style.display='none'">Close</button><div id="detail-content"></div></div></div>
 <div id="cert"></div>
 <script>
 const U='https://vrguzimexivngemtffxe.supabase.co',K='sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0';
@@ -103,6 +110,46 @@ $('btn-login').onclick=async()=>{
  token=r.data.access_token;$('login').classList.add('hidden');$('panel').classList.remove('hidden');load();};
 function shotCell(x){return x.payment_screenshot?`<img class="thumb" src="${x.payment_screenshot}" onclick="viewShot(${x.id})" title="View">`:'—'}
 function viewShot(id){const x=attempts.find(a=>a.id===id);if(x){$('modal-img').src=x.payment_screenshot;$('modal').style.display='block'}}
+
+function detailOf(x){
+ const a=x.answers;
+ if(a&&!Array.isArray(a)&&Array.isArray(a.items))return a;
+ if(Array.isArray(a)){
+  const items=a.map((v,i)=>{const answered=Array.isArray(v)?v.length>0:typeof v==='number'&&v>=0;
+   return {n:i+1,question:'',options:[],selected:Array.isArray(v)?v:(answered?[v]:[]),correct:[],answered,result:answered?'answered':x.status==='in_progress'?'not_reached':'missed',points:null}});
+  return {v:1,total:items.length,answered:items.filter(i=>i.answered).length,correct:null,wrong:null,partial:null,
+   missed:items.filter(i=>i.result==='missed').length,not_reached:items.filter(i=>i.result==='not_reached').length,items};
+ }
+ return {v:0,total:0,answered:0,correct:0,wrong:0,partial:0,missed:0,not_reached:0,items:[]};
+}
+function resultSummary(x){
+ const d=detailOf(x);
+ if(d.v<2)return `Answered ${d.answered}${d.missed?` • Missed ${d.missed}`:''}${d.not_reached?` • Not reached ${d.not_reached}`:''}`;
+ return `Answered ${d.answered} • Correct ${d.correct} • Wrong ${d.wrong}${d.partial?` • Partial ${d.partial}`:''} • Missed ${d.missed}${d.not_reached?` • Not reached ${d.not_reached}`:''}`;
+}
+function qList(d,result){const n=d.items.filter(i=>i.result===result).map(i=>i.n);return n.length?n.join(', '):'—'}
+function optionText(item,indexes){
+ if(!indexes||!indexes.length)return '—';
+ return indexes.map(i=>`${'ABCD'[i]||i+1}${item.options&&item.options[i]?') '+esc(item.options[i]):''}`).join('<br>');
+}
+function resultLabel(r){return {correct:'Correct',wrong:'Wrong',partial:'Partial',missed:'Missed',not_reached:'Not reached',answered:'Answered'}[r]||r}
+function viewDetails(id){
+ const x=attempts.find(a=>a.id===id);if(!x)return;
+ const d=detailOf(x);
+ const rows=d.items.map(i=>`<tr><td><b>Q${i.n}</b></td><td class="q-${i.result}">${resultLabel(i.result)}${i.points!=null?`<br>${i.points} pt`:''}</td>
+  <td>${esc(i.question||'—')}</td><td>${optionText(i,i.selected)}</td><td>${optionText(i,i.correct)}</td></tr>`).join('')
+  ||'<tr><td colspan="5">No question details.</td></tr>';
+ $('detail-content').innerHTML=`<h2>Attempt Details</h2>
+ <p><b>${esc(x.name)}</b> • ${esc(x.skill)} • ${x.score}%<br>${esc(x.phone||'')} ${x.email?'• '+esc(x.email):''}</p>
+ <div class="summary"><span>Total ${d.total}</span><span>Answered ${d.answered}</span>
+ ${d.correct!=null?`<span>Correct ${d.correct}</span><span>Wrong ${d.wrong}</span><span>Partial ${d.partial}</span>`:''}
+ <span>Missed ${d.missed}</span>${d.not_reached?`<span>Not reached ${d.not_reached}</span>`:''}</div>
+ <p><b>Correct:</b> ${d.v>=2?qList(d,'correct'):'—'}<br><b>Wrong:</b> ${d.v>=2?qList(d,'wrong'):'—'}${d.partial?`<br><b>Partial:</b> ${qList(d,'partial')}`:''}<br>
+ <b>Missed:</b> ${qList(d,'missed')}${d.not_reached?`<br><b>Not reached:</b> ${qList(d,'not_reached')}`:''}</p>
+ ${d.v<2?'<p class="note">Full question details are available for new attempts.</p>':''}
+ <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Q</th><th>Result</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ $('detail-modal').style.display='block';
+}
 async function load(){
  const b=$('btn-refresh');b.disabled=true;b.textContent='⟳ Refreshing...';
  try{
@@ -126,7 +173,7 @@ function render(){
  $('claim-rows').innerHTML=claims.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
   <td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td><td>${esc(x.skill)}</td><td>${x.score}%</td>
   <td>${x.is_premium?'Premium — Free':x.amount_due!=null?'Rs '+x.amount_due:'Rs 999'}${x.coupon_code?'<br>'+esc(x.coupon_code):''}</td>
-  <td>${shotCell(x)}</td><td><button class="btn small gold" onclick="approve(${x.id})">Approve</button></td></tr>`).join('')
+  <td>${shotCell(x)}</td><td><button class="btn small" onclick="viewDetails(${x.id})">Details</button><button class="btn small gold" onclick="approve(${x.id})">Approve</button></td></tr>`).join('')
   ||'<tr><td colspan="7">No pending claims.</td></tr>';
  $('rows').innerHTML=attempts.map(x=>{const cert=issued.find(i=>i.attempt_id===x.id);
   const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Pending claim</span>':x.status==='in_progress'?'<span class="pill claim">In Progress</span>':x.passed?'<span class="pill pass">Passed</span>':'<span class="pill fail">Fail</span>';
@@ -153,9 +200,11 @@ async function approve(attemptId){
  if(!r.ok)return alert('Error: '+JSON.stringify(r.data));
  await api('/rest/v1/cert_attempts?id=eq.'+x.id,'PATCH',{status:'issued'},token);
  await load();showCert(certId);}
+$('m-skill').onchange=()=>$('m-other-wrap').classList.toggle('hidden',$('m-skill').value!=='__other');
 $('btn-manual').onclick=async()=>{
- const name=$('m-name').value.trim(),skill=$('m-skill').value,score=Math.max(0,Math.min(100,+$('m-score').value||0));
+ const name=$('m-name').value.trim(),skill=$('m-skill').value==='__other'?$('m-other').value.trim():$('m-skill').value,score=Math.max(0,Math.min(100,+$('m-score').value||0));
  if(name.length<3)return alert('Enter student name');
+ if(skill.length<2)return alert('Enter course name');
  const certId=newCertId();
  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:null,name,phone:$('m-phone').value.trim()||null,email:$('m-email').value.trim().toLowerCase()||null,skill,score},token);
  if(!r.ok)return $('manual-msg').textContent='Error: '+JSON.stringify(r.data);
