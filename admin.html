@@ -122,14 +122,14 @@ $('btn-refresh').onclick=load;
 function render(){
  const claims=attempts.filter(x=>x.status==='claim_submitted'&&!issued.find(i=>i.attempt_id===x.id));
  $('claim-badge').textContent=claims.length;
- $('stats').textContent=`Attempts: ${attempts.length} • Pass: ${attempts.filter(x=>x.passed).length} • Pending claims: ${claims.length} • Certificates: ${issued.length} • Premium: ${premium.length}`;
+ $('stats').textContent=`Attempts: ${attempts.length} • Pass: ${attempts.filter(x=>x.passed).length} • Fail: ${attempts.filter(x=>x.status==='failed').length} • In Progress: ${attempts.filter(x=>x.status==='in_progress').length} • Pending claims: ${claims.length} • Certificates: ${issued.length} • Premium: ${premium.length}`;
  $('claim-rows').innerHTML=claims.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
   <td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td><td>${esc(x.skill)}</td><td>${x.score}%</td>
   <td>${x.is_premium?'Premium — Free':x.amount_due!=null?'Rs '+x.amount_due:'Rs 999'}${x.coupon_code?'<br>'+esc(x.coupon_code):''}</td>
   <td>${shotCell(x)}</td><td><button class="btn small gold" onclick="approve(${x.id})">Approve</button></td></tr>`).join('')
   ||'<tr><td colspan="7">No pending claims.</td></tr>';
  $('rows').innerHTML=attempts.map(x=>{const cert=issued.find(i=>i.attempt_id===x.id);
-  const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Pending claim</span>':x.passed?'<span class="pill pass">Passed</span>':'<span class="pill fail">Fail</span>';
+  const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Pending claim</span>':x.status==='in_progress'?'<span class="pill claim">In Progress</span>':x.passed?'<span class="pill pass">Passed</span>':'<span class="pill fail">Fail</span>';
   return `<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td><td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td>
   <td>${esc(x.skill)}</td><td>${x.score}%</td><td>${pill}${cert?'<br>'+cert.cert_id:''}</td><td>${shotCell(x)}</td>
   <td>${cert?`<button class="btn small gold" onclick="showCert('${cert.cert_id}')">Certificate</button>`:''}</td></tr>`}).join('')

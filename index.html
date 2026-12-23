@@ -227,11 +227,12 @@ function updateTimer(){$('timer').textContent=secondsLeft;$('timer').classList.t
 function nextQuestion(){
  clearInterval(timerInt);
  answers[current]=Array.isArray(currentQs[current][2])?selectedSet.slice():selected;
+ if(attemptId)sb('/rest/v1/rpc/update_attempt_progress','POST',{p_id:attemptId,p_answers:answers});
  current++;
  if(current>=currentQs.length)submitTest();else renderQuestion();
 }
 $('btn-next').onclick=nextQuestion;
-$('btn-start').onclick=()=>{
+$('btn-start').onclick=async()=>{
  const name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),skill=$('f-skill').value,email=$('f-email').value.trim().toLowerCase();
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert('Enter a valid email');
  if(name.length<3)return alert('Enter your full name');
@@ -240,6 +241,12 @@ $('btn-start').onclick=()=>{
  student={name,phone,skill,email};
  currentQs=shuffledQuestions(skill);
  answers=new Array(currentQs.length).fill(-1);current=0;
+ attemptId=Date.now()*1000+Math.floor(Math.random()*1000);
+ $('btn-start').disabled=true;$('btn-start').textContent='Starting...';
+ let saved=false;
+ for(let i=0;i<3&&!saved;i++){const r=await sb('/rest/v1/cert_attempts','POST',{id:attemptId,name,phone,skill,email:email||null,score:0,passed:false,status:'in_progress',answers});saved=r.ok;if(!saved)await new Promise(res=>setTimeout(res,800));}
+ $('btn-start').disabled=false;$('btn-start').textContent='Start Free Test';
+ if(!saved){attemptId=null;return alert('Could not save your details. Check your internet and try again.')}
  show('view-test');renderQuestion();
 };
 async function submitTest(){
@@ -257,9 +264,9 @@ async function submitTest(){
  });
  const score=Math.round(points/currentQs.length*100),passed=score>=CONFIG.passMark;
  student.score=score;student.passed=passed;
- attemptId=Date.now()*1000+Math.floor(Math.random()*1000);
- const r=await sb('/rest/v1/cert_attempts','POST',{id:attemptId,name:student.name,phone:student.phone,skill:student.skill,score,passed,status:passed?'passed':'failed',answers});
- if(!r.ok)attemptId=null;
+ let saved=false;
+ for(let i=0;i<3&&!saved;i++){const r=await sb('/rest/v1/rpc/finish_attempt','POST',{p_id:attemptId,p_score:score,p_passed:passed,p_answers:answers});saved=r.ok&&r.data===true;if(!saved)await new Promise(res=>setTimeout(res,800));}
+ if(!saved)alert('Your details are saved, but the final result could not be updated. Check your internet.');
  if(passed){$('pass-score').textContent=score+'%';show('view-pass');checkPremium()}
  else{$('fail-score').textContent=score+'%';show('view-fail')}
 }
