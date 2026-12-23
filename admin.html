@@ -69,6 +69,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div><label>Email (optional)</label><input id="m-email" type="email"></div></div>
 <button class="btn gold" id="btn-manual">Create Certificate</button><p class="note" id="manual-msg"></p></div>
 
+<div class="card"><h2>Issued Certificates <span class="badge" id="issued-badge">0</span></h2>
+<div class="grid"><div><label>Search</label><input id="issued-search" placeholder="Name, course, certificate no, phone or email"></div></div>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Certificate No</th><th>Name / WhatsApp / Email</th><th>Course</th><th>Score</th><th>Type</th><th>Action</th></tr></thead>
+<tbody id="issued-rows"></tbody></table></div></div>
+
 <div class="card"><h2>Premium Users</h2>
 <div class="grid"><div><label>Email</label><input id="p-email" type="email" placeholder="student@email.com"></div>
 <div><label>Note (optional)</label><input id="p-note"></div></div>
@@ -205,16 +210,28 @@ async function load(retried){
    if(a.status===401){clearSession();showLogin();$('login-msg').textContent='Session expired. Please login again.';return}
    throw new Error(JSON.stringify(a.data));
   }
-  attempts=a.data||[];issued=c.data||[];premium=p.ok?p.data||[]:[];coupons=cp.ok?cp.data||[]:[];uses=u.ok?u.data||[]:[];
+  attempts=a.data||[];if(!c.ok)throw new Error('Certificates load failed: '+JSON.stringify(c.data));issued=c.data||[];premium=p.ok?p.data||[]:[];coupons=cp.ok?cp.data||[]:[];uses=u.ok?u.data||[]:[];
   render();
   $('refresh-msg').textContent='Updated: '+new Date().toLocaleTimeString('en-GB')+((!p.ok||!cp.ok)?'':'');
  }catch(e){$('refresh-msg').textContent='Refresh failed: '+e.message}
  b.disabled=false;b.textContent='⟳ Refresh';}
 $('btn-refresh').onclick=load;
+$('issued-search').addEventListener('input',renderIssued);
+function renderIssued(){
+ const q=($('issued-search').value||'').trim().toLowerCase();
+ const list=issued.filter(c=>!q||[c.cert_id,c.name,c.skill,c.phone,c.email].some(v=>String(v||'').toLowerCase().includes(q)));
+ $('issued-badge').textContent=issued.length;
+ $('issued-rows').innerHTML=list.map(c=>`<tr><td>${new Date(c.issued_at).toLocaleDateString('en-GB')}</td>
+  <td><b>${esc(c.cert_id)}</b></td><td><b>${esc(c.name)}</b><br>${esc(c.phone||'')}${c.email?'<br>'+esc(c.email):''}</td>
+  <td>${esc(c.skill)}</td><td>${c.score}%</td>
+  <td><span class="pill ${c.attempt_id?'pass':'claim'}">${c.attempt_id?'Approved':'Manual'}</span></td>
+  <td><button class="btn small gold" onclick="showCert('${esc(c.cert_id)}')">Certificate</button></td></tr>`).join('')
+  ||'<tr><td colspan="7">No certificates issued.</td></tr>';}
 function render(){
  const claims=attempts.filter(x=>x.status==='claim_submitted'&&!issued.find(i=>i.attempt_id===x.id));
  $('claim-badge').textContent=claims.length;
  $('stats').textContent=`Attempts: ${attempts.length} • Pass: ${attempts.filter(x=>x.passed).length} • Fail: ${attempts.filter(x=>x.status==='failed').length} • In Progress: ${attempts.filter(x=>x.status==='in_progress').length} • Pending claims: ${claims.length} • Certificates: ${issued.length} • Premium: ${premium.length}`;
+ renderIssued();
  $('claim-rows').innerHTML=claims.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
   <td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td><td>${esc(x.skill)}</td><td>${x.score}%</td>
   <td>${x.is_premium?'Premium — Free':x.amount_due!=null?'Rs '+x.amount_due:'Rs 999'}${x.coupon_code?'<br>'+esc(x.coupon_code):''}</td>
@@ -223,9 +240,9 @@ function render(){
  $('rows').innerHTML=attempts.map(x=>{const cert=issued.find(i=>i.attempt_id===x.id);
   const pill=x.status==='issued'||cert?'<span class="pill pass">Issued</span>':x.status==='claim_submitted'?'<span class="pill claim">Pending claim</span>':x.status==='in_progress'?'<span class="pill claim">In Progress</span>':x.passed?'<span class="pill pass">Passed</span>':'<span class="pill fail">Fail</span>';
   return `<tr><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td><td><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.email||'')}</td>
-  <td>${esc(x.skill)}</td><td>${x.score}%</td><td>${pill}${cert?'<br>'+cert.cert_id:''}</td><td>${shotCell(x)}</td>
-  <td>${cert?`<button class="btn small gold" onclick="showCert('${cert.cert_id}')">Certificate</button>`:''}</td></tr>`}).join('')
-  ||'<tr><td colspan="7">No attempts.</td></tr>';
+  <td>${esc(x.skill)}</td><td>${x.score}%</td><td>${esc(resultSummary(x))}</td><td>${pill}${cert?'<br>'+cert.cert_id:''}</td><td>${shotCell(x)}</td>
+  <td><button class="btn small" onclick="viewDetails(${x.id})">Details</button>${cert?`<button class="btn small gold" onclick="showCert('${cert.cert_id}')">Certificate</button>`:''}</td></tr>`}).join('')
+  ||'<tr><td colspan="8">No attempts.</td></tr>';
  $('premium-rows').innerHTML=premium.map(x=>`<tr><td><b>${esc(x.email)}</b></td><td>${esc(x.note||'')}</td><td>${new Date(x.created_at).toLocaleDateString('en-GB')}</td>
   <td><button class="btn small" onclick="removePremium('${esc(x.email)}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4">No premium users.</td></tr>';
  $('coupon-rows').innerHTML=coupons.map(x=>{const used=uses.filter(u=>u.code===x.code).length;
@@ -243,6 +260,7 @@ async function approve(attemptId){
  const x=attempts.find(a=>a.id===attemptId),certId=newCertId();
  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:x.id,name:x.name,phone:x.phone,email:x.email||null,skill:x.skill,score:x.score},token);
  if(!r.ok)return alert('Error: '+JSON.stringify(r.data));
+  if(r.data&&r.data[0]&&!issued.find(i=>i.cert_id===certId))issued.unshift(r.data[0]);
  await api('/rest/v1/cert_attempts?id=eq.'+x.id,'PATCH',{status:'issued'},token);
  await load();showCert(certId);}
 $('m-skill').onchange=()=>$('m-other-wrap').classList.toggle('hidden',$('m-skill').value!=='__other');
@@ -253,6 +271,7 @@ $('btn-manual').onclick=async()=>{
  const certId=newCertId();
  const r=await api('/rest/v1/cert_issued','POST',{cert_id:certId,attempt_id:null,name,phone:$('m-phone').value.trim()||null,email:$('m-email').value.trim().toLowerCase()||null,skill,score},token);
  if(!r.ok)return $('manual-msg').textContent='Error: '+JSON.stringify(r.data);
+  if(r.data&&r.data[0]&&!issued.find(i=>i.cert_id===certId))issued.unshift(r.data[0]);renderIssued();
  $('manual-msg').textContent='Certificate created: '+certId;await load();showCert(certId);};
 $('btn-premium').onclick=async()=>{
  const email=$('p-email').value.trim().toLowerCase();
